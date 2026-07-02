@@ -1,0 +1,11 @@
+// Confirmation avant toute action de suppression (livre, lecteur, retour d'emprunt)
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('form[data-confirm]').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+            const message = form.getAttribute('data-confirm') || 'Confirmez-vous cette action ?';
+            if (!window.confirm(message)) {
+                e.preventDefault();
+            }
+        });
+    });
+});
